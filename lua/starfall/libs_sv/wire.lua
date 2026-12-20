@@ -799,7 +799,7 @@ end
 -- @return string Component name or false
 function wire_library.getComponentName(ent)
 	ent = eunwrap(ent)
-	if not ent.IsWire then instance:throw("Not a wire entity!", 2) end 
+	if not ent.IsWire then SF.Throw("Not a wire entity!", 2) end 
 	
 	return ent:GetNW2String("WireName", false)
 end
@@ -815,7 +815,7 @@ ents_methods.getComponentName = wire_library.getComponentName
 -- @param String the name or nil
 function wire_library.setComponentName(ent, name)
 	ent = eunwrap(ent)
-	if not ent.IsWire then instance:throw("Not a wire entity!", 2) end
+	if not ent.IsWire then SF.Throw("Not a wire entity!", 2) end
 	checkpermission(instance, ent, "wire.setComponentName")
 	
 	if name then 
